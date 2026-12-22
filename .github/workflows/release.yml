@@ -1,0 +1,48 @@
+# Copy this file to .github/workflows/release.yml in ADIITJ/Forma-Download
+# on main and on the delivery branch. Only the delivery branch stores installers.
+name: Publish Forma macOS download
+
+on:
+  push:
+    branches: [delivery]
+    paths:
+      - Forma-macOS-arm64.dmg
+      - SHA256SUMS
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'ADIITJ/Forma-Download' && github.ref == 'refs/heads/delivery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: forma-public-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify delivered installer and update the stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          head_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/delivery" --jq '.object.sha')"
+          if [[ "$head_sha" != "$GITHUB_SHA" ]]; then
+            echo 'A newer installer delivery superseded this build.'
+            exit 0
+          fi
+          asset=Forma-macOS-arm64.dmg
+          shasum -a 256 "$asset" | cmp - SHA256SUMS
+          if gh release view latest > /dev/null 2>&1; then
+            gh release upload latest "$asset" SHA256SUMS --clobber
+            gh release edit latest --latest
+          else
+            gh release create latest "$asset" SHA256SUMS --target main --latest \
+              --title 'Forma for macOS (Apple Silicon)' \
+              --notes 'Latest validated Apple Silicon installer. The build is not Apple Developer-ID signed or notarized.'
+          fi
