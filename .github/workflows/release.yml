@@ -6,7 +6,7 @@ on:
   push:
     branches: [delivery]
     paths:
-      - Forma-macOS-arm64.dmg
+      - Forma-macOS-arm64.dmg.part-*
       - SHA256SUMS
   workflow_dispatch:
 
@@ -37,6 +37,7 @@ jobs:
             exit 0
           fi
           asset=Forma-macOS-arm64.dmg
+          cat "$asset".part-* > "$asset"
           shasum -a 256 "$asset" | cmp - SHA256SUMS
           if gh release view latest > /dev/null 2>&1; then
             gh release upload latest "$asset" SHA256SUMS --clobber
