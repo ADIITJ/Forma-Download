@@ -149,7 +149,7 @@ footer a { display: inline-block; margin-right: 1.25rem; padding-block: 0.35rem;
           <img src="assets/spreadsheet-light.webp" width="1224" height="800" loading="lazy" alt="The spreadsheet editor in Forma showing a quarterly financial model with a formula bar and a sheet tab.">
           </picture>
           </div>
-          <figcaption>Formulas and charts. Imports CSV and small Excel files, and exports <code>.xlsx</code>.</figcaption>
+          <figcaption>Formulas and charts. Imports CSV and <code>.xlsx</code> workbooks with several sheets, and exports <code>.xlsx</code>.</figcaption>
         </figure>
         <figure class="pane slides">
           <div class="shot">
@@ -235,7 +235,8 @@ footer a { display: inline-block; margin-right: 1.25rem; padding-block: 0.35rem;
         <li>Forma is at version 0.1 and still changing. Keep copies of anything important.</li>
         <li>Saving a Word or PowerPoint file again drops its document properties, such as author and title details.</li>
         <li>Files with SmartArt or macros open read-only with a warning. Editing stays off unless you choose to edit anyway, and the imported original is kept.</li>
-        <li>Excel import handles one sheet of up to 100 rows and 10 columns.</li>
+        <li>Excel import takes up to 100,000 cells. Linked charts and search read only the first sheet of larger workbooks.</li>
+        <li>Reviewing a change to a spreadsheet or Word file shows before and after images, not old and new cell values.</li>
         <li>Exported Office files have not been checked in Microsoft Office. Keep your originals.</li>
         <li>Claude Code was tested in this release. Codex and Cursor were not.</li>
         <li>There is no sync between Macs and no sharing with other people.</li>
