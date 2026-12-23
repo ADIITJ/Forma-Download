@@ -1,4 +1,219 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Download Forma for macOS."><title>Forma for macOS</title><style>
-:root{color-scheme:light dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#242336;background:#f6f6f9}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}main{max-width:680px;width:100%;padding:54px;border:1px solid #e0e0ea;border-radius:24px;background:#fff;box-shadow:0 12px 48px #2525490c}.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}.mark{width:32px;height:32px;border-radius:9px;background:#5753df;display:grid;place-items:center;color:white;font-size:20px}h1{font-size:clamp(36px,6vw,58px);line-height:1.04;letter-spacing:-.045em;margin:34px 0 18px}p{line-height:1.6;color:#5e6173;font-size:16px}.download{display:inline-block;margin-top:15px;padding:15px 22px;border-radius:10px;background:#5147d7;color:white;text-decoration:none;font-weight:650}.download:hover{background:#4038b5}.meta{font-size:14px;margin-top:14px}.details{margin-top:35px;border-top:1px solid #e5e5ed;padding-top:23px;font-size:14px}a{color:#5147d7}a:focus-visible{outline:3px solid #8882ee;outline-offset:4px}@media(prefers-color-scheme:dark){:root{color:#ecebf7;background:#171724}main{background:#232334;border-color:#383849}p{color:#c1c0d0}.details{border-color:#414155}a{color:#a5a2ff}}@media(max-width:500px){main{padding:28px}}
-</style></head><body><main><div class="brand"><span class="mark" aria-hidden="true">F</span>Forma</div><h1>Your work,<br>with agents.</h1><p>Notes, financial models, presentations, project roadmaps and agent collaboration in a local macOS workspace.</p><a class="download" href="https://github.com/ADIITJ/Forma-Download/releases/latest/download/Forma-macOS-arm64.dmg">Download for macOS ↓</a><p class="meta">Apple Silicon · DMG · Development build</p><div class="details"><p>Open the disk image and drag Forma into Applications. This build is currently unsigned and unnotarized; macOS may ask you to approve opening it in Privacy &amp; Security settings.</p><p>New builds are published after automated checks pass. <a href="https://github.com/ADIITJ/Forma-Download/releases/latest">Release information and checksum</a> · <a href="https://github.com/ADIITJ/Forma-Download">GitHub</a></p></div></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma, a local workspace for Apple Silicon Macs</title>
+<meta name="description" content="Documents, spreadsheets, slides and project plans on your Mac. Agents propose changes and you accept or reject them.">
+<meta property="og:title" content="Forma for macOS">
+<meta property="og:description" content="Agents suggest the changes. You decide which ones go in.">
+<meta property="og:image" content="https://adiitj.github.io/Forma-Download/assets/proposed-light.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preload" href="assets/heading.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Forma Heading"; src: url("assets/heading.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --page: #fbfbfa; --panel: #eef0ec; --ink: #1d1c29; --soft: #53546a; --line: #dddde0;
+  --iris: #4f49d1; --iris-hover: #3f39b8; --on-iris: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #17181d; --panel: #222429; --ink: #ecebf2; --soft: #b4b5c6; --line: #3a3c46;
+    --iris: #aaa5ff; --iris-hover: #c3bfff; --on-iris: #17181d; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+h1, h2 { font-family: "Forma Heading", "Iowan Old Style", Georgia, serif; font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.125rem, 1.3rem + 3.6vw, 3.5rem); line-height: 1.1; max-width: 18ch; }
+h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height: 1.2; }
+h3 { font-size: 1.0625rem; margin: 0; }
+p { margin: 0.75rem 0 0; max-width: 62ch; text-wrap: pretty; }
+a { color: var(--iris); text-underline-offset: 0.18em; }
+a:hover { color: var(--iris-hover); }
+:focus-visible { outline: 3px solid var(--iris); outline-offset: 3px; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--page); padding: 0.5rem 1rem; z-index: 1; }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; }
+.name { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.125rem; }
+header a { display: inline-block; padding-block: 0.5rem; }
+.intro { padding-block: clamp(2rem, 6vw, 4.5rem) 2.5rem; }
+.lede { font-size: 1.1875rem; color: var(--soft); margin-top: 1.25rem; max-width: 56ch; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+.button { display: inline-block; background: var(--iris); color: var(--on-iris); font-weight: 600; text-decoration: none; padding: 0.85rem 1.4rem; border-radius: 0.5rem; }
+.button:hover { background: var(--iris-hover); color: var(--on-iris); }
+.get p { margin: 0; color: var(--soft); font-size: 0.9375rem; max-width: 34ch; line-height: 1.45; }
+figure { margin: 0; }
+.shot { border: 1px solid var(--line); border-radius: 0.625rem; overflow: hidden; background: var(--panel); }
+.shot img { display: block; width: 100%; height: auto; }
+figcaption { color: var(--soft); font-size: 0.9375rem; margin-top: 0.75rem; max-width: 70ch; }
+fieldset { border: 0; padding: 0; margin: 0 0 0.75rem; min-width: 0; }
+.switch { display: inline-flex; gap: 0.25rem; background: var(--panel); border-radius: 0.625rem; padding: 0.25rem; }
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.switch label { padding: 0.5rem 0.9rem; border-radius: 0.4rem; font-size: 0.9375rem; cursor: pointer; color: var(--soft); }
+.switch input:checked + label { background: var(--page); color: var(--ink); font-weight: 600; }
+.switch input:focus-visible + label { outline: 3px solid var(--iris); outline-offset: 1px; }
+.compare .committed { display: none; }
+.compare:has(#as-saved:checked) .committed { display: block; }
+.compare:has(#as-saved:checked) .proposed { display: none; }
+section { padding-top: clamp(4rem, 9vw, 7rem); }
+.review { display: grid; gap: 2rem; }
+@media (min-width: 56rem) { .review { grid-template-columns: 18rem minmax(0, 1fr); align-items: start; } }
+.review figure, section > figure { min-width: 0; }
+section > figure { margin-top: 2rem; }
+dl { margin: 2rem 0 0; border-top: 1px solid var(--line); }
+dl > div { display: grid; gap: 0.25rem 2rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+@media (min-width: 40rem) { dl > div { grid-template-columns: 12rem minmax(0, 1fr); } }
+dt { font-weight: 700; }
+dd { margin: 0; max-width: 62ch; }
+.install { background: var(--panel); margin-top: clamp(4rem, 9vw, 7rem); padding-block: clamp(3rem, 6vw, 4.5rem); }
+ol { padding-left: 1.4rem; margin: 2rem 0 0; }
+ol li { padding-left: 0.5rem; margin-bottom: 1.75rem; }
+ol li::marker { font-weight: 700; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.85rem 1rem; margin: 0.75rem 0 0; max-width: 40rem; font: 0.875rem/1.5 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+ul { padding-left: 1.2rem; max-width: 64ch; }
+ul li { margin-bottom: 0.6rem; }
+footer { padding-block: 3rem; color: var(--soft); font-size: 0.9375rem; }
+footer a { display: inline-block; margin-right: 1.25rem; padding-block: 0.35rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <span class="name"><img src="assets/icon.png" width="36" height="36" alt=""> Forma</span>
+  <a href="#install">How to install</a>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Agents suggest the changes. You decide which ones go in.</h1>
+      <p class="lede">Forma is a Mac app for documents, spreadsheets, slides and project plans. Claude, Codex or Cursor can work in the same files. What they write waits for your approval.</p>
+      <div class="get">
+        <a class="button" href="https://github.com/ADIITJ/Forma-Download/releases/latest/download/Forma-macOS-arm64.dmg">Download for Mac</a>
+        <p>Apple Silicon only, about 80 MB. Early build that Apple has not notarized, so <a href="#install">opening it takes an extra step</a>.</p>
+      </div>
+    </div>
+
+    <figure class="compare">
+      <fieldset>
+        <legend class="skip">Roadmap version to show</legend>
+        <span class="switch">
+          <input type="radio" name="version" id="as-proposed" checked><label for="as-proposed">With the proposal</label>
+          <input type="radio" name="version" id="as-saved"><label for="as-saved">As saved now</label>
+        </span>
+      </fieldset>
+      <div class="shot proposed">
+        <picture>
+        <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proposed-narrow-dark.webp" width="1098" height="632">
+        <source media="(max-width: 600px)" srcset="assets/proposed-narrow-light.webp" width="1098" height="632">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/proposed-dark.webp">
+        <img src="assets/proposed-light.webp" width="2000" height="1250" fetchpriority="high" alt="Forma roadmap with proposed dates from an agent: Build beta now ends 14 April and user testing runs 15 to 22 April, both outlined as proposed.">
+        </picture>
+      </div>
+      <div class="shot committed">
+        <picture>
+        <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/committed-narrow-dark.webp" width="1098" height="632">
+        <source media="(max-width: 600px)" srcset="assets/committed-narrow-light.webp" width="1098" height="632">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/committed-dark.webp">
+        <img src="assets/committed-light.webp" width="2000" height="1250" loading="lazy" alt="The same roadmap as currently saved: Build beta ends 11 April and user testing runs 7 to 20 April.">
+        </picture>
+      </div>
+      <figcaption>Sample data. Cursor has proposed moving the end of "Build beta" from 11 to 14 April, and user testing to 15 to 22 April. Nothing is saved until you accept it.</figcaption>
+    </figure>
+
+    <section class="review" aria-labelledby="review-title">
+      <div>
+        <h2 id="review-title">Read the change before it lands</h2>
+        <p>A proposal shows the current value next to the new one. Accept all of it, reject all of it, or tick only the entries you want.</p>
+        <p>Accepted changes go into the file's history, where you can reverse them later. If you and an agent changed the same thing, Forma asks you to review again instead of overwriting your edit.</p>
+      </div>
+      <figure>
+        <div class="shot">
+          <picture>
+        <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/review-narrow-dark.webp" width="640" height="710">
+        <source media="(max-width: 600px)" srcset="assets/review-narrow-light.webp" width="640" height="710">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/review-dark.webp">
+        <img src="assets/review-light.webp" width="2000" height="1250" loading="lazy" alt="A spreadsheet in Forma with two cells proposed by Claude. A review panel lists E4 changing from 1620 to 1750 and E5 from 430 to 460, each with a checkbox, above Reject all and Accept all.">
+        </picture>
+        </div>
+        <figcaption>Two cells proposed by Claude in the sample financial model.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="inside-title">
+      <h2 id="inside-title">What you can make in it</h2>
+      <p>A new workspace opens with sample files, so there is something to try straight away.</p>
+      <figure>
+        <div class="shot">
+          <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/slides-dark.webp">
+        <img src="assets/slides-light.webp" width="1440" height="900" loading="lazy" alt="The slide editor in Forma showing a five-slide deck with thumbnails, a ribbon and an Export .pptx button.">
+        </picture>
+        </div>
+        <figcaption>The slide editor with the sample deck.</figcaption>
+      </figure>
+      <dl>
+        <div><dt>Documents</dt><dd>Markdown with a formatting toolbar, a reading view and Mermaid diagrams. Imports and exports Word files.</dd></div>
+        <div><dt>Spreadsheets</dt><dd>Formulas and charts. Imports CSV and simple Excel files, and exports <code>.xlsx</code>.</dd></div>
+        <div><dt>Slides</dt><dd>A full slide editor with text, shapes and charts. Imports and exports PowerPoint files.</dd></div>
+        <div><dt>Projects</dt><dd>One task list shown as a table, board, roadmap or calendar, with dependencies between tasks.</dd></div>
+        <div><dt>Dashboards</dt><dd>Charts and figures that read from your spreadsheets.</dd></div>
+        <div><dt>Pages</dt><dd>Small HTML pages you can edit as code, run in a sandbox and export.</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="agents-title">
+      <h2 id="agents-title">Bringing your own agent</h2>
+      <p>If Claude Code or Codex is installed and signed in on your Mac, you can prompt it from inside Forma, or pick up a saved Claude Code conversation. Cursor, or a session you started in Terminal, connects through a local MCP server. The Cursor route has had less testing.</p>
+      <p>You choose which files each session can see. Access ends when you revoke it or quit Forma, and after eight hours at most.</p>
+      <p>Your workspace is stored on your Mac and there is no Forma account. When you use an agent, the content it reads goes to that agent's provider under your own account with them.</p>
+    </section>
+  </div>
+
+  <section class="install" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Installing Forma</h2>
+      <p>This build is not signed with an Apple Developer ID or notarized. macOS blocks apps like that when they come from the internet, and may say Forma "is damaged and can't be opened". Only continue if you downloaded it from this page.</p>
+      <ol>
+        <li>
+          <h3>Download and check the file</h3>
+          <p>Get the <a href="https://github.com/ADIITJ/Forma-Download/releases/latest/download/Forma-macOS-arm64.dmg">disk image</a>. To check it arrived intact, run this in Terminal and compare the result with <a href="https://github.com/ADIITJ/Forma-Download/releases/latest/download/SHA256SUMS">SHA256SUMS</a>.</p>
+          <pre>shasum -a 256 ~/Downloads/Forma-macOS-arm64.dmg</pre>
+        </li>
+        <li>
+          <h3>Copy it to Applications</h3>
+          <p>Open the disk image and drag Forma onto the Applications folder.</p>
+        </li>
+        <li>
+          <h3>Allow it to open</h3>
+          <p>Run this in Terminal. It removes the "downloaded from the internet" flag from Forma and from nothing else.</p>
+          <pre>xattr -dr com.apple.quarantine /Applications/Forma.app</pre>
+          <p>Then open Forma as usual. If macOS only says it could not verify the developer, you can instead go to System Settings, then Privacy &amp; Security, and choose Open Anyway.</p>
+        </li>
+      </ol>
+      <p>Forma does not update itself. To update, download it again, replace the app and repeat step 3. Your workspace is kept separately from the app.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section aria-labelledby="limits-title">
+      <h2 id="limits-title">Know this before you rely on it</h2>
+      <ul>
+        <li>Forma is at version 0.1 and still changing. Keep copies of anything important.</li>
+        <li>Office files do not always come through with every feature intact. Keep your originals. Excel import handles one small sheet.</li>
+        <li>There is no sync between Macs and no sharing with other people.</li>
+        <li>It does not run on Intel Macs, Windows or Linux.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  <a href="https://github.com/ADIITJ/Forma-Download/releases/latest">Release details</a>
+  <a href="https://github.com/ADIITJ/Forma-Download/releases/latest/download/SHA256SUMS">SHA-256 checksum</a>
+  <a href="https://github.com/ADIITJ/Forma-Download">GitHub</a>
+  <p>License notices for the open source components are included inside the app.</p>
+</footer>
+</body>
+</html>
