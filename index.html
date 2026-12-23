@@ -7,7 +7,7 @@
 <meta name="description" content="Documents, spreadsheets, slides and project plans on your Mac. Agents propose changes and you accept or reject them.">
 <meta property="og:title" content="Forma for macOS">
 <meta property="og:description" content="Agents suggest the changes. You decide which ones go in.">
-<meta property="og:image" content="https://adiitj.github.io/Forma-Download/assets/proposed-light.webp">
+<meta property="og:image" content="https://adiitj.github.io/Forma-Download/assets/roadmap-light.webp">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="preload" href="assets/heading.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,14 +54,17 @@ fieldset { border: 0; padding: 0; margin: 0 0 0.75rem; min-width: 0; }
 .switch label { padding: 0.5rem 0.9rem; border-radius: 0.4rem; font-size: 0.9375rem; cursor: pointer; color: var(--soft); }
 .switch input:checked + label { background: var(--page); color: var(--ink); font-weight: 600; }
 .switch input:focus-visible + label { outline: 3px solid var(--iris); outline-offset: 1px; }
-.compare .committed { display: none; }
-.compare:has(#as-saved:checked) .committed { display: block; }
-.compare:has(#as-saved:checked) .proposed { display: none; }
+.switch { flex-wrap: wrap; }
+.editors { margin-top: 2rem; }
+.editors .pane { display: none; }
+.editors:has(#show-documents:checked) .documents,
+.editors:has(#show-spreadsheets:checked) .spreadsheets,
+.editors:has(#show-slides:checked) .slides { display: block; }
+.pane figcaption { margin-top: 0.75rem; }
+.pair { display: grid; gap: 2rem; margin-top: 2rem; }
+@media (min-width: 56rem) { .pair { grid-template-columns: 1fr 1fr; align-items: start; } }
 section { padding-top: clamp(4rem, 9vw, 7rem); }
-.review { display: grid; gap: 2rem; }
-@media (min-width: 56rem) { .review { grid-template-columns: 18rem minmax(0, 1fr); align-items: start; } }
-.review figure, section > figure { min-width: 0; }
-section > figure { margin-top: 2rem; }
+.pair > figure { min-width: 0; }
 dl { margin: 2rem 0 0; border-top: 1px solid var(--line); }
 dl > div { display: grid; gap: 0.25rem 2rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
 @media (min-width: 40rem) { dl > div { grid-template-columns: 12rem minmax(0, 1fr); } }
@@ -89,84 +92,112 @@ footer a { display: inline-block; margin-right: 1.25rem; padding-block: 0.35rem;
   <div class="wrap">
     <div class="intro">
       <h1>Agents suggest the changes. You decide which ones go in.</h1>
-      <p class="lede">Forma is a Mac app for documents, spreadsheets, slides and project plans. Claude, Codex or Cursor can work in the same files. What they write waits for your approval.</p>
+      <p class="lede">Forma is a Mac app for documents, spreadsheets, slides and project plans, stored on your own computer. Claude Code can work in the same files, and what it writes waits for your approval.</p>
       <div class="get">
         <a class="button" href="https://github.com/ADIITJ/Forma-Download/releases/latest/download/Forma-macOS-arm64.dmg">Download for Mac</a>
-        <p>Apple Silicon only, about 80 MB. Early build that Apple has not notarized, so <a href="#install">opening it takes an extra step</a>.</p>
+        <p>Apple Silicon only, macOS 14.5 or later, about 130 MB. Apple has not notarized this early build, so <a href="#install">opening it takes an extra step</a>.</p>
       </div>
     </div>
 
-    <figure class="compare">
-      <fieldset>
-        <legend class="skip">Roadmap version to show</legend>
-        <span class="switch">
-          <input type="radio" name="version" id="as-proposed" checked><label for="as-proposed">With the proposal</label>
-          <input type="radio" name="version" id="as-saved"><label for="as-saved">As saved now</label>
-        </span>
-      </fieldset>
-      <div class="shot proposed">
+    <figure>
+      <div class="shot">
         <picture>
-        <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proposed-narrow-dark.webp" width="1098" height="632">
-        <source media="(max-width: 600px)" srcset="assets/proposed-narrow-light.webp" width="1098" height="632">
-        <source media="(prefers-color-scheme: dark)" srcset="assets/proposed-dark.webp">
-        <img src="assets/proposed-light.webp" width="2000" height="1250" fetchpriority="high" alt="Forma roadmap with proposed dates from an agent: Build beta now ends 14 April and user testing runs 15 to 22 April, both outlined as proposed.">
-        </picture>
+          <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/roadmap-narrow-dark.webp" width="840" height="536">
+          <source media="(max-width: 600px)" srcset="assets/roadmap-narrow-light.webp" width="840" height="536">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/roadmap-dark.webp">
+          <img src="assets/roadmap-light.webp" width="1440" height="900" fetchpriority="high" alt="A project roadmap in Forma. A banner reads Claude, 1 proposed change, with Reject and Accept buttons, and the affected task, Run user testing, is marked.">
+          </picture>
       </div>
-      <div class="shot committed">
-        <picture>
-        <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/committed-narrow-dark.webp" width="1098" height="632">
-        <source media="(max-width: 600px)" srcset="assets/committed-narrow-light.webp" width="1098" height="632">
-        <source media="(prefers-color-scheme: dark)" srcset="assets/committed-dark.webp">
-        <img src="assets/committed-light.webp" width="2000" height="1250" loading="lazy" alt="The same roadmap as currently saved: Build beta ends 11 April and user testing runs 7 to 20 April.">
-        </picture>
-      </div>
-      <figcaption>Sample data. Cursor has proposed moving the end of "Build beta" from 11 to 14 April, and user testing to 15 to 22 April. Nothing is saved until you accept it.</figcaption>
+      <figcaption>Sample data. Claude has proposed a change to the task "Run user testing". The saved project stays as it was until you accept.</figcaption>
     </figure>
 
-    <section class="review" aria-labelledby="review-title">
-      <div>
-        <h2 id="review-title">Read the change before it lands</h2>
-        <p>A proposal shows the current value next to the new one. Accept all of it, reject all of it, or tick only the entries you want.</p>
-        <p>Accepted changes go into the file's history, where you can reverse them later. If you and an agent changed the same thing, Forma asks you to review again instead of overwriting your edit.</p>
-      </div>
-      <figure>
-        <div class="shot">
+    <section aria-labelledby="review-title">
+      <h2 id="review-title">You approve what an agent writes</h2>
+      <p>Agents reach your files through a gateway that runs on your Mac. A change arrives as a proposal, which you can review, accept or reject.</p>
+      <p>Accepted changes go into the file's history, where you can reverse them later. If you and an agent changed the same thing, Forma asks you to review again instead of overwriting your edit.</p>
+    </section>
+
+    <section aria-labelledby="editors-title">
+      <h2 id="editors-title">Documents, spreadsheets and slides</h2>
+      <p>All three open in full editors inside Forma, built from the open-source DeckCraft, GridCraft and WordCraft projects. A new workspace comes with sample files, so there is something to try straight away.</p>
+      <div class="editors">
+        <fieldset>
+          <legend class="skip">Editor to show</legend>
+          <span class="switch">
+            <input type="radio" name="editor" id="show-documents" checked><label for="show-documents">Documents</label>
+            <input type="radio" name="editor" id="show-spreadsheets"><label for="show-spreadsheets">Spreadsheets</label>
+            <input type="radio" name="editor" id="show-slides"><label for="show-slides">Slides</label>
+          </span>
+        </fieldset>
+        <figure class="pane documents">
+          <div class="shot">
           <picture>
-        <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/review-narrow-dark.webp" width="640" height="710">
-        <source media="(max-width: 600px)" srcset="assets/review-narrow-light.webp" width="640" height="710">
-        <source media="(prefers-color-scheme: dark)" srcset="assets/review-dark.webp">
-        <img src="assets/review-light.webp" width="2000" height="1250" loading="lazy" alt="A spreadsheet in Forma with two cells proposed by Claude. A review panel lists E4 changing from 1620 to 1750 and E5 from 430 to 460, each with a checkbox, above Reject all and Accept all.">
-        </picture>
-        </div>
-        <figcaption>Two cells proposed by Claude in the sample financial model.</figcaption>
-      </figure>
+          <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/document-narrow-dark.webp" width="840" height="500">
+          <source media="(max-width: 600px)" srcset="assets/document-narrow-light.webp" width="840" height="500">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/document-dark.webp">
+          <img src="assets/document-light.webp" width="1224" height="800" loading="lazy" alt="The document editor in Forma with a ribbon, a ruler and a page titled Product strategy.">
+          </picture>
+          </div>
+          <figcaption>Opens Word and Markdown files, and exports <code>.docx</code>.</figcaption>
+        </figure>
+        <figure class="pane spreadsheets">
+          <div class="shot">
+          <picture>
+          <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/spreadsheet-narrow-dark.webp" width="840" height="500">
+          <source media="(max-width: 600px)" srcset="assets/spreadsheet-narrow-light.webp" width="840" height="500">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/spreadsheet-dark.webp">
+          <img src="assets/spreadsheet-light.webp" width="1224" height="800" loading="lazy" alt="The spreadsheet editor in Forma showing a quarterly financial model with a formula bar and a sheet tab.">
+          </picture>
+          </div>
+          <figcaption>Formulas and charts. Imports CSV and small Excel files, and exports <code>.xlsx</code>.</figcaption>
+        </figure>
+        <figure class="pane slides">
+          <div class="shot">
+          <picture>
+          <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/slides-narrow-dark.webp" width="840" height="392">
+          <source media="(max-width: 600px)" srcset="assets/slides-narrow-light.webp" width="840" height="392">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/slides-dark.webp">
+          <img src="assets/slides-light.webp" width="1224" height="800" loading="lazy" alt="The slide editor in Forma with a column of slide thumbnails and the title slide of a sample investor deck.">
+          </picture>
+          </div>
+          <figcaption>Opens PowerPoint files and exports <code>.pptx</code>.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section aria-labelledby="inside-title">
-      <h2 id="inside-title">What you can make in it</h2>
-      <p>A new workspace opens with sample files, so there is something to try straight away.</p>
-      <figure>
-        <div class="shot">
-          <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/slides-dark.webp">
-        <img src="assets/slides-light.webp" width="1440" height="900" loading="lazy" alt="The slide editor in Forma showing a five-slide deck with thumbnails, a ribbon and an Export .pptx button.">
-        </picture>
-        </div>
-        <figcaption>The slide editor with the sample deck.</figcaption>
-      </figure>
+      <h2 id="inside-title">Plans, charts and pages</h2>
       <dl>
-        <div><dt>Documents</dt><dd>Markdown with a formatting toolbar, a reading view and Mermaid diagrams. Imports and exports Word files.</dd></div>
-        <div><dt>Spreadsheets</dt><dd>Formulas and charts. Imports CSV and simple Excel files, and exports <code>.xlsx</code>.</dd></div>
-        <div><dt>Slides</dt><dd>A full slide editor with text, shapes and charts. Imports and exports PowerPoint files.</dd></div>
         <div><dt>Projects</dt><dd>One task list shown as a table, board, roadmap or calendar, with dependencies between tasks.</dd></div>
-        <div><dt>Dashboards</dt><dd>Charts and figures that read from your spreadsheets.</dd></div>
+        <div><dt>Dashboards</dt><dd>Cards you can drag and resize, with charts and figures that read from your spreadsheets.</dd></div>
+        <div><dt>Diagrams</dt><dd>Mermaid diagrams on slides and dashboards.</dd></div>
         <div><dt>Pages</dt><dd>Small HTML pages you can edit as code, run in a sandbox and export.</dd></div>
       </dl>
+      <div class="pair">
+        <figure>
+          <div class="shot">
+          <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/board-dark.webp">
+          <img src="assets/board-light.webp" width="898" height="452" loading="lazy" alt="A project board with columns for Planned, In progress, Done and Upcoming tasks.">
+          </picture>
+          </div>
+          <figcaption>The sample project as a board.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot">
+          <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/dashboard-dark.webp">
+          <img src="assets/dashboard-light.webp" width="898" height="452" loading="lazy" alt="A dashboard being edited, with a revenue by quarter chart card on a column grid.">
+          </picture>
+          </div>
+          <figcaption>Arranging a dashboard card.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section aria-labelledby="agents-title">
       <h2 id="agents-title">Bringing your own agent</h2>
-      <p>If Claude Code or Codex is installed and signed in on your Mac, you can prompt it from inside Forma, or pick up a saved Claude Code conversation. Cursor, or a session you started in Terminal, connects through a local MCP server. The Cursor route has had less testing.</p>
+      <p>If Claude Code is installed and signed in on your Mac, you can prompt it from inside Forma, pick up a saved conversation, or connect a session you started in Terminal. Codex and Cursor can be connected too, but they were not tested in this release.</p>
       <p>You choose which files each session can see. Access ends when you revoke it or quit Forma, and after eight hours at most.</p>
       <p>Your workspace is stored on your Mac and there is no Forma account. When you use an agent, the content it reads goes to that agent's provider under your own account with them.</p>
     </section>
@@ -202,7 +233,11 @@ footer a { display: inline-block; margin-right: 1.25rem; padding-block: 0.35rem;
       <h2 id="limits-title">Know this before you rely on it</h2>
       <ul>
         <li>Forma is at version 0.1 and still changing. Keep copies of anything important.</li>
-        <li>Office files do not always come through with every feature intact. Keep your originals. Excel import handles one small sheet.</li>
+        <li>Saving a Word or PowerPoint file again drops its document properties, such as author and title details.</li>
+        <li>Files with SmartArt or macros open read-only with a warning. Editing stays off unless you choose to edit anyway, and the imported original is kept.</li>
+        <li>Excel import handles one sheet of up to 100 rows and 10 columns.</li>
+        <li>Exported Office files have not been checked in Microsoft Office. Keep your originals.</li>
+        <li>Claude Code was tested in this release. Codex and Cursor were not.</li>
         <li>There is no sync between Macs and no sharing with other people.</li>
         <li>It does not run on Intel Macs, Windows or Linux.</li>
       </ul>
