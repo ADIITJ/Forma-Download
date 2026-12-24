@@ -8,6 +8,7 @@ on:
     paths:
       - Forma-macOS-arm64.dmg.part-*
       - SHA256SUMS
+      - latest.json
   workflow_dispatch:
 
 permissions:
@@ -40,10 +41,10 @@ jobs:
           cat "$asset".part-* > "$asset"
           shasum -a 256 "$asset" | cmp - SHA256SUMS
           if gh release view latest > /dev/null 2>&1; then
-            gh release upload latest "$asset" SHA256SUMS --clobber
+            gh release upload latest "$asset" SHA256SUMS latest.json --clobber
             gh release edit latest --latest
           else
-            gh release create latest "$asset" SHA256SUMS --target main --latest \
+            gh release create latest "$asset" SHA256SUMS latest.json --target main --latest \
               --title 'Forma for macOS (Apple Silicon)' \
               --notes 'Latest validated Apple Silicon installer. The build is not Apple Developer-ID signed or notarized.'
           fi
