@@ -1,6 +1,6 @@
 # Copy this file to .github/workflows/release.yml in ADIITJ/Forma-Download
 # on main and on the delivery branch. Only the delivery branch stores installers.
-name: Publish Forma macOS download
+name: Publish Forma downloads
 
 on:
   push:
@@ -9,6 +9,9 @@ on:
       - Forma-macOS-arm64.dmg.part-*
       - SHA256SUMS
       - latest.json
+      - Forma-Windows-x64-setup.exe.part-*
+      - SHA256SUMS-windows
+      - latest-windows.json
   workflow_dispatch:
 
 permissions:
@@ -26,25 +29,53 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify delivered installer and update the stable release
+      # The branch holds the newest delivery of each platform, and every run
+      # publishes both, so a run superseded by the other platform loses nothing.
+      - name: Check that this is still the newest delivery
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          head_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/delivery" --jq '.object.sha')"
+          if [[ "$head_sha" = "$GITHUB_SHA" ]]; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'A newer installer delivery superseded this build.'
+          fi
+      - name: Verify and publish the macOS installer
+        if: steps.current.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          head_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/delivery" --jq '.object.sha')"
-          if [[ "$head_sha" != "$GITHUB_SHA" ]]; then
-            echo 'A newer installer delivery superseded this build.'
-            exit 0
-          fi
           asset=Forma-macOS-arm64.dmg
           cat "$asset".part-* > "$asset"
           shasum -a 256 "$asset" | cmp - SHA256SUMS
           if gh release view latest > /dev/null 2>&1; then
             gh release upload latest "$asset" SHA256SUMS latest.json --clobber
-            gh release edit latest --latest
+            gh release edit latest --latest --title 'Forma'
           else
             gh release create latest "$asset" SHA256SUMS latest.json --target main --latest \
-              --title 'Forma for macOS (Apple Silicon)' \
-              --notes 'Latest validated Apple Silicon installer. The build is not Apple Developer-ID signed or notarized.'
+              --title 'Forma' \
+              --notes 'Latest validated installers. Neither is signed by a registered developer: macOS blocks the first launch and Windows SmartScreen warns about it.'
           fi
+      # Separate and last, so a bad Windows delivery leaves macOS published.
+      - name: Verify and publish the Windows installer
+        if: ${{ !cancelled() && steps.current.outputs.publish == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          asset=Forma-Windows-x64-setup.exe
+          parts=("$asset".part-*)
+          if [[ ${#parts[@]} == 0 ]]; then
+            echo 'No Windows installer has been delivered yet.'
+            exit 0
+          fi
+          cat "${parts[@]}" > "$asset"
+          shasum -a 256 "$asset" | cmp - SHA256SUMS-windows
+          gh release upload latest "$asset" SHA256SUMS-windows latest-windows.json --clobber
